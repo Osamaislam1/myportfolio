@@ -1,6 +1,7 @@
 export interface Skill {
   name: string;
-  level: number;
+  /** 0-100. Leave out to list the skill without a bar. */
+  level?: number;
 }
 
 export interface SkillCategory {
@@ -15,6 +16,7 @@ export const skillCategories: SkillCategory[] = [
       { name: 'PHP', level: 95 },
       { name: 'Laravel', level: 92 },
       { name: 'Node.js', level: 70 },
+      { name: 'Go' },
       { name: 'Python', level: 65 },
       { name: 'REST APIs', level: 90 },
     ],

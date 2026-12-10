@@ -24,14 +24,18 @@ const Skills = () => {
                   <div key={skill.name}>
                     <div className="flex justify-between items-baseline mb-1.5">
                       <span className="text-sm text-ink-dim">{skill.name}</span>
-                      <span className="font-mono text-xs text-ink-faint">{skill.level}%</span>
+                      {skill.level !== undefined && (
+                        <span className="font-mono text-xs text-ink-faint">{skill.level}%</span>
+                      )}
                     </div>
-                    <div className="skill-bar">
-                      <div
-                        className="skill-bar-fill bar-fill-anim"
-                        style={{ width: `${skill.level}%` }}
-                      />
-                    </div>
+                    {skill.level !== undefined && (
+                      <div className="skill-bar">
+                        <div
+                          className="skill-bar-fill bar-fill-anim"
+                          style={{ width: `${skill.level}%` }}
+                        />
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>
