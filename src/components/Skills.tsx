@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import SectionHeader from './ui/SectionHeader';
 import { useReveal } from '../hooks/useReveal';
-import { skillCategories, additionalSkills } from '../data/skills';
+import { skillCategories, additionalSkills, aiSkillGroups } from '../data/skills';
 
 const Skills = () => {
   const ref = useRef<HTMLElement>(null);
@@ -37,6 +37,28 @@ const Skills = () => {
               </div>
             </div>
           ))}
+
+          {/* AI & Automation: chips, no percentage bars */}
+          <div className="reveal card-soft p-6 md:p-8 md:col-span-2 hover:border-accent-ink/25 transition-colors">
+            <h3 className="font-display text-xl font-medium text-ink mb-6">AI &amp; Automation</h3>
+            <div className="grid md:grid-cols-3 gap-6">
+              {aiSkillGroups.map((group) => (
+                <div key={group.title}>
+                  <p className="section-label mb-3">{group.title}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {group.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="px-3 py-1.5 rounded-full border border-ink/10 text-sm text-ink-dim"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="reveal">

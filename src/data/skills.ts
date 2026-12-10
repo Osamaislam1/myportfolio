@@ -50,10 +50,31 @@ export const skillCategories: SkillCategory[] = [
   },
 ];
 
+// AI work is listed without percentage bars, grouped the way the resume groups it
+export const aiSkillGroups: { title: string; skills: string[] }[] = [
+  {
+    title: 'AI integration',
+    skills: [
+      'OpenAI API',
+      'Gemini API',
+      'LLM Function Calling',
+      'Prompt Engineering',
+      'Document Processing',
+      'AI Autofill & Classification',
+      'MCP (Model Context Protocol)',
+    ],
+  },
+  {
+    title: 'Automation',
+    skills: ['Playwright', 'Browser Automation', 'Web Scraping'],
+  },
+  {
+    title: 'AI-assisted development',
+    skills: ['Claude Code', 'Codex', 'Cursor'],
+  },
+];
+
 export const additionalSkills = [
-  'OpenAI API',
-  'Gemini API',
-  'Prompt Engineering',
   'OWASP Security',
   'Jira',
   'GitLab/Bitbucket',

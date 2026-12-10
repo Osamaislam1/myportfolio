@@ -12,8 +12,8 @@ const greetings = ['Hello', 'Bonjour', 'Hola', 'السلام عليكم', 'Hallo
 
 // STEP must exceed SLIDE so a word's exit never overlaps its own entrance;
 // each word rolls out exactly as the next rolls in.
-const SLIDE = 0.26;
-const STEP = 0.3;
+const SLIDE = 0.18;
+const STEP = 0.2;
 
 const Preloader = ({ onReveal, onComplete }: PreloaderProps) => {
   const ref = useRef<HTMLDivElement>(null);

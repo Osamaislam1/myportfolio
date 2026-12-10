@@ -30,8 +30,27 @@ const marqueeItems = [
   'Full Stack',
 ];
 
+// The intro plays once per browser; repeat visitors go straight to the page.
+const INTRO_SEEN_KEY = 'oi-intro-seen';
+
+const hasSeenIntro = () => {
+  try {
+    return window.localStorage.getItem(INTRO_SEEN_KEY) === '1';
+  } catch {
+    return false;
+  }
+};
+
+const markIntroSeen = () => {
+  try {
+    window.localStorage.setItem(INTRO_SEEN_KEY, '1');
+  } catch {
+    // Storage blocked (private mode etc.): the intro just plays again next time
+  }
+};
+
 function App() {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => !hasSeenIntro());
   const [currentSection, setCurrentSection] = useState('home');
 
   useLenis();
@@ -86,7 +105,15 @@ function App() {
 
   return (
     <div className="min-h-screen bg-paper relative grain overflow-x-hidden">
-      {loading && <Preloader onReveal={handleReveal} onComplete={() => setLoading(false)} />}
+      {loading && (
+        <Preloader
+          onReveal={handleReveal}
+          onComplete={() => {
+            markIntroSeen();
+            setLoading(false);
+          }}
+        />
+      )}
       <CustomCursor />
       <Header currentSection={currentSection} />
       <main>
