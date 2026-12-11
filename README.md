@@ -80,7 +80,7 @@ export const profile = {
 };
 ```
 
-Also update `web3formsKey` at the bottom of the same file for the contact form.
+Years of experience are worked out from `careerStart` at the top of the same file, so the stat and bio stay current. Also update `web3formsKey` at the bottom of the same file for the contact form.
 
 ### 2. Experience (`src/data/experience.ts`)
 
@@ -146,11 +146,11 @@ colors: {
   ink: {
     DEFAULT: '#111110',
     dim: '#4A4A46',
-    faint: '#8A8A83',
+    faint: '#696963',
   },
   accent: {
     DEFAULT: '#C8FF00',
-    ink: '#6F9E00',
+    ink: '#4F7300',
     dark: '#A3D000',
   },
 }
@@ -163,7 +163,9 @@ Fonts: Space Grotesk (display), Inter (body), IBM Plex Mono (labels). Global uti
 ```
 myportfolio/
 ├── public/
-│   └── resume.pdf
+│   ├── og-image.png        # Link-preview image (1200x630)
+│   ├── robots.txt
+│   └── sitemap.xml
 ├── src/
 │   ├── components/
 │   │   ├── ui/                 # Cursor, Marquee, SplitReveal, etc.

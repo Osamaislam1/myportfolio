@@ -1,6 +1,7 @@
 export interface Skill {
   name: string;
-  level: number;
+  /** 0-100. Leave out to list the skill without a bar. */
+  level?: number;
 }
 
 export interface SkillCategory {
@@ -15,6 +16,7 @@ export const skillCategories: SkillCategory[] = [
       { name: 'PHP', level: 95 },
       { name: 'Laravel', level: 92 },
       { name: 'Node.js', level: 70 },
+      { name: 'Go' },
       { name: 'Python', level: 65 },
       { name: 'REST APIs', level: 90 },
     ],
@@ -50,10 +52,31 @@ export const skillCategories: SkillCategory[] = [
   },
 ];
 
+// AI work is listed without percentage bars, grouped the way the resume groups it
+export const aiSkillGroups: { title: string; skills: string[] }[] = [
+  {
+    title: 'AI integration',
+    skills: [
+      'OpenAI API',
+      'Gemini API',
+      'LLM Function Calling',
+      'Prompt Engineering',
+      'Document Processing',
+      'AI Autofill & Classification',
+      'MCP (Model Context Protocol)',
+    ],
+  },
+  {
+    title: 'Automation',
+    skills: ['Playwright', 'Browser Automation', 'Web Scraping'],
+  },
+  {
+    title: 'AI-assisted development',
+    skills: ['Claude Code', 'Codex', 'Cursor'],
+  },
+];
+
 export const additionalSkills = [
-  'OpenAI API',
-  'Gemini API',
-  'Prompt Engineering',
   'OWASP Security',
   'Jira',
   'GitLab/Bitbucket',

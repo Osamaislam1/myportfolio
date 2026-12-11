@@ -145,12 +145,20 @@ body {
     transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.project-row:hover::before {
+.project-row:hover::before,
+.project-row:focus-visible::before {
     transform: scaleY(1);
 }
 
+.project-row:focus-visible {
+    outline: 2px solid #111110;
+    outline-offset: -2px;
+}
+
 .project-row:hover,
-.project-row:hover * {
+.project-row:hover *,
+.project-row:focus-visible,
+.project-row:focus-visible * {
     color: #111110 !important;
     border-color: rgba(17, 17, 16, 0.3) !important;
 }

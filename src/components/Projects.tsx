@@ -1,9 +1,10 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useGSAP } from '@gsap/react';
 import { ArrowUpRight, X, ExternalLink } from 'lucide-react';
 import { gsap, prefersReducedMotion } from '../lib/gsap';
 import SectionHeader from './ui/SectionHeader';
 import { useReveal } from '../hooks/useReveal';
+import { getLenis } from '../lib/scroll';
 import { projects, projectCategories, type Project } from '../data/projects';
 
 const Projects = () => {
@@ -12,6 +13,8 @@ const Projects = () => {
   const [filter, setFilter] = useState('all');
   const [selected, setSelected] = useState<Project | null>(null);
   const [closing, setClosing] = useState(false);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
 
   useReveal(ref);
 
@@ -50,6 +53,52 @@ const Projects = () => {
     });
   };
 
+  // Always call the latest closeModal from the key handler below
+  const closeModalRef = useRef(closeModal);
+  closeModalRef.current = closeModal;
+
+  // While the modal is open: stop background scroll, focus the close button,
+  // close on Escape and keep Tab inside the dialog. Focus returns to the row on close.
+  useEffect(() => {
+    if (!selected) return;
+
+    const lenis = getLenis();
+    lenis?.stop();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeModalRef.current();
+        return;
+      }
+      if (e.key !== 'Tab' || !modalRef.current) return;
+      const focusable = modalRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      lenis?.start();
+      lastTriggerRef.current?.focus();
+    };
+  }, [selected]);
+
   return (
     <section id="projects" className="section-pad hairline" ref={ref}>
       <div className="max-w-content mx-auto">
@@ -77,7 +126,10 @@ const Projects = () => {
           {filtered.map((project, index) => (
             <button
               key={project.id}
-              onClick={() => setSelected(project)}
+              onClick={(e) => {
+                lastTriggerRef.current = e.currentTarget;
+                setSelected(project);
+              }}
               data-cursor="view"
               className="project-row reveal group w-full text-left hairline py-8 md:py-12 first:border-t-0 first:pt-0 px-4 md:px-6 -mx-4 md:-mx-6 transition-colors duration-300"
             >
@@ -125,20 +177,29 @@ const Projects = () => {
             className="modal-overlay fixed inset-0 bg-ink/40 backdrop-blur-sm z-50"
             onClick={closeModal}
           />
-          <div className="modal-panel fixed inset-4 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:max-w-2xl md:w-full z-50 overflow-auto max-h-[90vh] bg-paper border border-ink/10 rounded-2xl shadow-glow">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-modal-title"
+            className="modal-panel fixed inset-4 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:max-w-2xl md:w-full z-50 overflow-auto max-h-[90vh] bg-paper border border-ink/10 rounded-2xl shadow-glow"
+          >
             <div className="sticky top-0 bg-paper/95 backdrop-blur-sm px-6 md:px-8 py-5 flex items-center justify-between border-b border-ink/10">
               <span className="section-label capitalize text-accent-ink">{selected.category}</span>
               <button
+                ref={closeButtonRef}
                 onClick={closeModal}
                 className="p-2 rounded-full hover:bg-ink/5 transition-colors text-ink"
-                aria-label="Close"
+                aria-label="Close project details"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="px-6 md:px-8 py-8">
-              <h3 className="font-display text-3xl md:text-4xl font-medium text-ink mb-4">
+              <h3
+                id="project-modal-title"
+                className="font-display text-3xl md:text-4xl font-medium text-ink mb-4"
+              >
                 {selected.title}
               </h3>
               <p className="text-ink-dim leading-relaxed mb-8">{selected.longDescription}</p>

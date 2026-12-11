@@ -12,11 +12,11 @@ export default {
                 ink: {
                     DEFAULT: '#111110',
                     dim: '#4A4A46',
-                    faint: '#8A8A83',
+                    faint: '#696963', // 4.5:1+ on paper and paper-soft (WCAG AA)
                 },
                 accent: {
                     DEFAULT: '#C8FF00',
-                    ink: '#6F9E00',
+                    ink: '#4F7300', // 4.5:1+ on paper and paper-soft (WCAG AA)
                     dark: '#A3D000',
                     dim: 'rgba(200, 255, 0, 0.18)',
                 },
