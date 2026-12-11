@@ -52,6 +52,51 @@ export const projects: Project[] = [
   },
   {
     id: 3,
+    title: 'Facebook Ads Scraper',
+    description: 'Competitor ad research tool built on the Meta Ads Library with Playwright',
+    longDescription:
+      'An internal competitor research tool that automates collecting and analyzing advertising campaigns from the Meta (Facebook) Ads Library. Playwright-based browser workflows gather ad creatives and campaign data at scale, and AI models rate the creatives against defined criteria and turn competitor data into insights and new creative ideas.',
+    technologies: ['Playwright', 'Node.js', 'AI/LLM APIs', 'Web Scraping'],
+    features: [
+      'Automated ad discovery from the Meta Ads Library',
+      'Browser automation with Playwright to collect creatives and ad data at scale',
+      'AI rating of ad creatives against defined criteria',
+      'Insights generated from competitor advertising data',
+      'AI-assisted creative generation from analyzed ads',
+    ],
+    category: 'backend',
+  },
+  {
+    id: 4,
+    title: 'CRM',
+    description: 'Customer relationship management app with a React frontend and Laravel backend',
+    longDescription:
+      'A CRM web application built as a single-page experience with React and Inertia.js on the frontend and Laravel powering the backend, letting teams manage customers and their day-to-day sales work from one place.',
+    technologies: ['React', 'Inertia.js', 'Laravel', 'PHP'],
+    features: [
+      'React and Inertia.js frontend with an SPA-like experience',
+      'Laravel backend handling data, validation, and business logic',
+      'Customer records and activity in one place',
+      'Role-based access for team members',
+    ],
+    category: 'fullstack',
+  },
+  {
+    id: 5,
+    title: 'MCP Servers',
+    description: 'Model Context Protocol servers that connect AI assistants to real tools and data',
+    longDescription:
+      'Custom MCP (Model Context Protocol) servers that expose application data and actions as tools AI assistants can call, so assistants like Claude can read from and work with business systems directly.',
+    technologies: ['MCP', 'LLM Function Calling', 'REST API'],
+    features: [
+      'Application data and actions exposed as MCP tools',
+      'Lets AI assistants call business systems directly',
+      'Integrations with existing REST APIs',
+    ],
+    category: 'backend',
+  },
+  {
+    id: 6,
     title: 'MashBricks',
     description: 'Interior Estimation & Admin Platform with React frontend',
     longDescription:
@@ -68,7 +113,7 @@ export const projects: Project[] = [
     category: 'fullstack',
   },
   {
-    id: 4,
+    id: 7,
     title: 'Riverina Raptors FC',
     description: 'Football club website for the NSW Riverina region with news and galleries',
     longDescription:
@@ -85,7 +130,7 @@ export const projects: Project[] = [
     category: 'fullstack',
   },
   {
-    id: 5,
+    id: 8,
     title: 'Football Club Website',
     description: 'Dynamic website for Griffith City FC with Admin Panel and Coach Portal',
     longDescription:
@@ -102,7 +147,7 @@ export const projects: Project[] = [
     category: 'fullstack',
   },
   {
-    id: 6,
+    id: 9,
     title: 'Link Shortener',
     description: 'Convert long URLs into short links with QR code generation',
     longDescription:
@@ -116,55 +161,5 @@ export const projects: Project[] = [
     ],
     liveUrl: 'https://link10.de',
     category: 'backend',
-  },
-  {
-    id: 7,
-    title: 'Syllable Highlighter',
-    description: 'Convert text into colored syllabary for fun and effective learning',
-    longDescription:
-      'With this free syllabary converter, you can convert any length of text into colored syllabary. Customize colors or choose from presets, then download as a Word document.',
-    technologies: ['JavaScript', 'Core PHP', 'HTML', 'CSS', 'Bootstrap'],
-    features: [
-      'Custom or preset color highlight options',
-      'Download converted text as a Word document',
-      'Effective tool for interactive reading lessons',
-      'Easy to integrate into teaching workflows',
-    ],
-    liveUrl: 'https://www.silbenschrift.de/',
-    category: 'frontend',
-  },
-  {
-    id: 8,
-    title: 'Kliniq Healthcare',
-    description: 'Modern healthcare technology landing page with sleek design',
-    longDescription:
-      'A visually stunning healthcare technology landing page featuring modern UI/UX design principles, smooth animations, and responsive layouts for optimal user experience.',
-    technologies: ['JavaScript', 'CSS3', 'HTML5', 'Responsive Design'],
-    features: [
-      'Modern, clean healthcare-focused design',
-      'Smooth scroll animations and transitions',
-      'Fully responsive across all devices',
-      'Optimized performance and fast loading',
-      'Professional medical industry aesthetics',
-    ],
-    liveUrl: 'https://kliniq.tech/',
-    category: 'frontend',
-  },
-  {
-    id: 9,
-    title: 'S4 Legacy Estates',
-    description: 'Elegant real estate landing page with premium aesthetics',
-    longDescription:
-      'A beautifully designed real estate landing page showcasing premium properties with elegant visuals, smooth interactions, and a luxury brand feel.',
-    technologies: ['JavaScript', 'CSS3', 'HTML5', 'UI/UX Design'],
-    features: [
-      'Luxury real estate visual design',
-      'Property showcase with elegant layouts',
-      'Smooth animations and micro-interactions',
-      'Mobile-first responsive design',
-      'Premium brand aesthetics',
-    ],
-    liveUrl: 'https://s4legacyestates.com/',
-    category: 'frontend',
   },
 ];

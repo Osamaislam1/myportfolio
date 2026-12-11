@@ -19,6 +19,10 @@ const Projects = () => {
   useReveal(ref);
 
   const filtered = filter === 'all' ? projects : projects.filter((p) => p.category === filter);
+  // Only show filters that have at least one project
+  const visibleCategories = projectCategories.filter(
+    (cat) => cat.id === 'all' || projects.some((p) => p.category === cat.id)
+  );
 
   // Modal open animation
   useGSAP(
@@ -106,7 +110,7 @@ const Projects = () => {
 
         {/* Filters */}
         <div className="reveal flex flex-wrap gap-2 mb-10 md:mb-14">
-          {projectCategories.map((cat) => (
+          {visibleCategories.map((cat) => (
             <button
               key={cat.id}
               onClick={() => setFilter(cat.id)}
