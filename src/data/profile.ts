@@ -1,14 +1,23 @@
 // Years of experience are worked out from this date, so the site never goes stale.
 export const careerStart = new Date(2023, 0, 1);
 
-const yearsSince = (start: Date) => {
-  const years = (Date.now() - start.getTime()) / (365.25 * 24 * 60 * 60 * 1000);
-  // Round down to one decimal so the "+" stays honest
-  return Math.floor(years * 10) / 10;
+// Whole months since the start date, counting only completed months
+const monthsSince = (start: Date, now = new Date()) => {
+  let months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
+  if (now.getDate() < start.getDate()) months -= 1;
+  return Math.max(0, months);
 };
 
-export const experienceYears = yearsSince(careerStart);
-const experienceLabel = `${experienceYears}+`;
+const totalMonths = monthsSince(careerStart);
+const wholeYears = Math.floor(totalMonths / 12);
+const extraMonths = totalMonths % 12;
+
+// Within three months of the next full year it reads "Nearly 4"; otherwise "3+", "4+" and so on
+const nearlyNextYear = extraMonths >= 9;
+
+export const experienceYears = Math.round((totalMonths / 12) * 10) / 10;
+const experienceStat = nearlyNextYear ? `Nearly ${wholeYears + 1}` : `${wholeYears}+`;
+const experienceInBio = nearlyNextYear ? `nearly ${wholeYears + 1}` : `${wholeYears}+`;
 
 export const profile = {
   name: 'Osama Islam',
@@ -18,7 +27,7 @@ export const profile = {
   specialties: ['ERPs', 'CRMs', 'E-commerce', 'SaaS platforms', 'REST APIs'],
   tagline:
     'From bulletproof Laravel backends to polished React and Vue frontends. I design, build, and ship complete products: ERPs, CRMs, e-commerce, and SaaS that businesses run on every day.',
-  bio: `I'm a PHP/Laravel developer with ${experienceLabel} years spent building software businesses actually depend on. My strength is backend architecture: clean REST APIs, MySQL schemas that stay fast under load, and security done properly. I work full stack too, pairing Laravel with React, Vue, and Node to take a product from empty repo to production.`,
+  bio: `I'm a PHP/Laravel developer with ${experienceInBio} years spent building software businesses actually depend on. My strength is backend architecture: clean REST APIs, MySQL schemas that stay fast under load, and security done properly. I work full stack too, pairing Laravel with React, Vue, and Node to take a product from empty repo to production.`,
   location: 'India',
   locationDetail: 'Based in India, working globally',
   timezone: 'UTC+5:30 (IST)',
@@ -37,7 +46,7 @@ export const profile = {
     'Livewire',
   ],
   stats: [
-    { label: 'Years experience', value: experienceLabel },
+    { label: 'Years experience', value: experienceStat },
     { label: 'Projects completed', value: '50+' },
     { label: 'Technologies', value: '15+' },
   ],
