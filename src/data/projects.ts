@@ -52,6 +52,22 @@ export const projects: Project[] = [
   },
   {
     id: 3,
+    title: 'Agency Dashboard',
+    description: 'Internal dashboard for running a digital marketing team, with SEO reporting and keyword tracking',
+    longDescription:
+      'A custom internal tool for a digital marketing agency, built with Laravel, React, Inertia.js and MySQL. The team onboards clients and team members, connects Google Analytics, Google Search Console and Google Business Profile, creates SEO reports, and schedules automated reports built from that data. Keyword tracking uses Google Keyword Planner, and backlink and SERP data comes from DataForSEO.',
+    technologies: ['Laravel', 'React', 'Inertia.js', 'MySQL', 'Google APIs', 'DataForSEO'],
+    features: [
+      'Client and team member onboarding for the marketing team',
+      'Google Analytics, Search Console and Business Profile connections',
+      'SEO work reports, plus scheduled automated reports from live data',
+      'Keyword tracking with Google Keyword Planner',
+      'Backlink and SERP data from DataForSEO',
+    ],
+    category: 'fullstack',
+  },
+  {
+    id: 4,
     title: 'Facebook Ads Scraper',
     description: 'Competitor ad research tool built on the Meta Ads Library with Playwright',
     longDescription:
@@ -67,7 +83,7 @@ export const projects: Project[] = [
     category: 'backend',
   },
   {
-    id: 4,
+    id: 5,
     title: 'CRM',
     description: 'Customer relationship management app with a React frontend and Laravel backend',
     longDescription:
@@ -82,7 +98,7 @@ export const projects: Project[] = [
     category: 'fullstack',
   },
   {
-    id: 5,
+    id: 6,
     title: 'MCP Servers',
     description: 'Model Context Protocol servers that connect AI assistants to real tools and data',
     longDescription:
@@ -96,7 +112,7 @@ export const projects: Project[] = [
     category: 'backend',
   },
   {
-    id: 6,
+    id: 7,
     title: 'MashBricks',
     description: 'Interior Estimation & Admin Platform with React frontend',
     longDescription:
@@ -113,7 +129,7 @@ export const projects: Project[] = [
     category: 'fullstack',
   },
   {
-    id: 7,
+    id: 8,
     title: 'Riverina Raptors FC',
     description: 'Football club website for the NSW Riverina region with news and galleries',
     longDescription:
@@ -130,7 +146,7 @@ export const projects: Project[] = [
     category: 'fullstack',
   },
   {
-    id: 8,
+    id: 9,
     title: 'Football Club Website',
     description: 'Dynamic website for Griffith City FC with Admin Panel and Coach Portal',
     longDescription:
@@ -147,7 +163,7 @@ export const projects: Project[] = [
     category: 'fullstack',
   },
   {
-    id: 9,
+    id: 10,
     title: 'Link Shortener',
     description: 'Convert long URLs into short links with QR code generation',
     longDescription:
